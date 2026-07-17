@@ -3,8 +3,8 @@ import ContactForm from "./ContactForm";
 
 export const dynamic = "force-dynamic";
 
-const PHONE = "7488170387";
-const PHONE_TEL = "+917488170387";
+const PHONE = "9288470163";
+const PHONE_TEL = "+919288470163";
 
 const categories = [
   {
@@ -58,8 +58,8 @@ const offers = [
 ];
 
 const highlights = [
-  { value: "15+", label: "Years of Craft" },
-  { value: "8k+", label: "Happy Customers" },
+  { value: "5+", label: "Years of Craft" },
+  { value: "3k+", label: "Happy Customers" },
   { value: "48h", label: "Express Stitching" },
   { value: "100%", label: "Custom Fit" },
 ];
@@ -67,7 +67,6 @@ const highlights = [
 export default async function HomePage() {
   return (
     <main className="min-h-screen bg-[#f6f2e9] text-[#1b2440]">
-      {/* Top bar */}
       <header className="sticky top-0 z-30 border-b border-[#e2d8bf] bg-[#f6f2e9]/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
           <div className="flex items-center gap-3">
@@ -104,7 +103,6 @@ export default async function HomePage() {
         </div>
       </header>
 
-      {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
           <Image
@@ -163,7 +161,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Highlights */}
       <section className="border-y border-[#e2d8bf] bg-[#efe8d8]">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-10 md:grid-cols-4">
           {highlights.map((h) => (
@@ -175,7 +172,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Categories */}
       <section id="categories" className="mx-auto max-w-6xl px-5 py-20">
         <div className="mb-12 text-center">
           <p className="text-sm uppercase tracking-[0.3em] text-[#a07f3e]">What We Deal In</p>
@@ -210,7 +206,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Offers */}
       <section id="offers" className="bg-[#1b2440] py-20 text-[#f6f2e9]">
         <div className="mx-auto max-w-6xl px-5">
           <div className="mb-12 text-center">
@@ -239,7 +234,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* About / Boutique details */}
       <section id="about" className="mx-auto max-w-6xl px-5 py-20">
         <div className="grid items-center gap-12 md:grid-cols-2">
           <div className="relative h-96 overflow-hidden rounded-3xl shadow-lg ring-1 ring-[#e6ddc6]">
@@ -281,7 +275,7 @@ export default async function HomePage() {
             <div className="mt-8 grid gap-4 rounded-2xl bg-[#efe8d8] p-6 ring-1 ring-[#e2d8bf] sm:grid-cols-2">
               <div>
                 <p className="text-sm uppercase tracking-widest text-[#a07f3e]">Call / WhatsApp</p>
-                <a href={`tel:${PHONE_TEL}`} className="mt-1 block text-2xl font-semibold text-[#1b2440]">
+                <a href={`tel:${PHONE_TEL}`} className="mt-1 block text-2xl font-semibold text-[#1b2440] hover:text-[#c6a15b] transition">
                   {PHONE}
                 </a>
               </div>
@@ -289,12 +283,22 @@ export default async function HomePage() {
                 <p className="text-sm uppercase tracking-widest text-[#a07f3e]">Working Hours</p>
                 <p className="mt-1 text-lg text-[#1b2440]">Mon – Sat · 10 AM – 8 PM</p>
               </div>
+              <div className="border-t border-[#e2d8bf] pt-4 sm:col-span-2">
+                <p className="text-sm uppercase tracking-widest text-[#a07f3e]">Location</p>
+                <a 
+                  href="https://maps.app.goo.gl/Bt5GiCQbbwPXjsRu5" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="mt-1 inline-block text-lg font-semibold text-[#1b2440] transition hover:text-[#c6a15b]"
+                >
+                  Visit Our Boutique (View on Google Maps) ↗
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Contact */}
       <section id="contact" className="bg-[#efe8d8] py-20">
         <div className="mx-auto max-w-4xl px-5">
           <div className="mb-10 text-center">
@@ -313,7 +317,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="bg-[#131a30] py-12 text-[#cfd5e4]">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-5 text-center">
           <div className="flex items-center gap-3">
@@ -335,12 +338,35 @@ export default async function HomePage() {
             <a href="#about" className="transition hover:text-[#c6a15b]">About</a>
             <a href="#contact" className="transition hover:text-[#c6a15b]">Contact</a>
           </div>
-          <a href={`tel:${PHONE_TEL}`} className="text-lg font-semibold text-[#f6f2e9]">
-            📞 {PHONE}
-          </a>
-          <p className="text-sm text-[#8b93ab]">
-            © {new Date().getFullYear()} ALTX Tailors. All rights reserved.
-          </p>
+          
+          <div className="flex flex-row items-center gap-3">
+            <a href={`tel:${PHONE_TEL}`} className="text-lg font-semibold text-[#f6f2e9] transition hover:text-[#c6a15b]">
+              📞 {PHONE}
+            </a>
+            <a 
+              href="https://maps.app.goo.gl/Bt5GiCQbbwPXjsRu5" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-base text-[#d9bf87] transition hover:text-[#f6f2e9]"
+            >
+              📍 Locate us on Google Maps
+            </a>
+          </div>
+
+          <div className="mt-2 text-sm text-[#8b93ab]">
+            <p>© {new Date().getFullYear()} ALTX Tailors. All rights reserved.</p>
+            <p className="mt-1 text-base">
+              Digital threads stitched together by{" "}
+              <a
+                href="https://www.linkedin.com/in/md-abid-hussain09"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#c6a15b] transition hover:text-[#f6f2e9] hover:underline"
+              >
+                Abid Hussain
+              </a>
+            </p>
+          </div>
         </div>
       </footer>
     </main>
