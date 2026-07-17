@@ -1,5 +1,4 @@
-import { db } from "@/db";
-import { contactMessages } from "@/db/schema";
+import nodemailer from "nodemailer";
 
 export const dynamic = "force-dynamic";
 
@@ -17,11 +16,6 @@ function isEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-/**
- * Sends an email to the admin using Resend if a RESEND_API_KEY is configured.
- * If no key is present the message is still safely stored in the database and
- * the request succeeds, so the contact form never breaks.
- */
 async function sendAdminEmail(entry: {
   name: string;
   email: string;
@@ -29,12 +23,17 @@ async function sendAdminEmail(entry: {
   service: string;
   message: string;
 }) {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    return { emailed: false, reason: "no_email_provider" };
+  const user = process.env.GMAIL_USER;
+  const pass = process.env.GMAIL_APP_PASSWORD;
+
+  if (!user || !pass) {
+    return { emailed: false, reason: "no_email_credentials" };
   }
 
-  const from = process.env.RESEND_FROM || "ALTX Tailors <onboarding@resend.dev>";
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: { user, pass },
+  });
 
   const html = `
     <div style="font-family: Georgia, serif; color:#1b2440;">
@@ -49,24 +48,13 @@ async function sendAdminEmail(entry: {
   `;
 
   try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        to: [ADMIN_EMAIL],
-        reply_to: entry.email,
-        subject: `New enquiry from ${entry.name} — ALTX Tailors`,
-        html,
-      }),
+    await transporter.sendMail({
+      from: `"ALTX Tailors" <${user}>`,
+      to: ADMIN_EMAIL,
+      replyTo: entry.email,
+      subject: `New enquiry from ${entry.name} — ALTX Tailors`,
+      html,
     });
-
-    if (!res.ok) {
-      return { emailed: false, reason: "provider_error" };
-    }
     return { emailed: true };
   } catch {
     return { emailed: false, reason: "provider_exception" };
@@ -101,26 +89,18 @@ export async function POST(request: Request) {
     );
   }
 
-  try {
-    await db.insert(contactMessages).values({
-      name,
-      email,
-      phone: phone || null,
-      service: service || null,
-      message,
-    });
-  } catch {
+  const emailResult = await sendAdminEmail({ name, email, phone, service, message });
+
+  if (!emailResult.emailed) {
     return Response.json(
-      { ok: false, error: "Could not save your message. Please try again." },
+      { ok: false, error: "Failed to send email. Please try again." },
       { status: 500 }
     );
   }
 
-  const emailResult = await sendAdminEmail({ name, email, phone, service, message });
-
   return Response.json({
     ok: true,
-    emailed: emailResult.emailed,
+    emailed: true,
     message: "Thank you! Your enquiry has been received. We'll be in touch shortly.",
   });
 }

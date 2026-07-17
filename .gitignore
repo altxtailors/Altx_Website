@@ -1,8 +1,13 @@
 # next.js
 /.next/
 /out/
+/build/
 
 # dependencies
 /node_modules
 .pnp
 .pnp.js
+
+# environment variables
+.env
+.env*.local
